@@ -1,0 +1,68 @@
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+struct node{
+	int p_id;
+	char name[30];
+	char status[30];
+	struct node* next;
+};
+struct node* head=NULL;
+void add(){
+	struct node*nn=(struct node *)malloc(sizeof(struct node));
+	printf("enter patient id:");
+	scanf("%d",&nn->p_id);
+    printf("\nenter patient name:");
+	scanf("%s",nn->name);
+	printf("\nenter patient status:");
+	scanf("%s",nn->status);
+	nn->next=head;
+	head=nn;
+}
+void update(){
+	int id;
+	char newstatus [30];
+	scanf("%d",&id);
+	struct node*temp=head;
+	while(temp!=NULL){
+		if(temp->p_id==id){
+			scanf("%s",newstatus);
+			strcpy(temp->status,newstatus);
+		}
+		temp=temp->next;
+	}
+}
+void display(){
+	struct node*temp=head;
+	if(temp==NULL){
+	printf("empty list");
+	return;
+	}
+	while(temp!=NULL){
+		printf("%d",temp->p_id);
+		printf("%s",temp->name);
+		printf("%s",temp->status);
+		temp=temp->next;
+}
+}
+int main(){
+	int choice;
+	while(1){
+	    printf("1.add\n2.update\n3.display\n");
+     	scanf("%d",&choice);
+		switch(choice){
+			case 1:
+			add();
+			break;
+			case 2:
+			update();
+			break;
+			case 3:
+			display();
+			break;
+			default:
+			printf("invalid");		
+		}
+	}
+	return 0;
+}
